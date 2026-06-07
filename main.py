@@ -8,9 +8,7 @@ def main():
         print("3. View Pending Tasks")
         print("4. View Progress")
         print("5. Exit")
-
         choice = input("Enter your choice (1-5): ")
-
         if choice == "1":
             title = input("Enter task title: ")
             description = input("Enter task description: ")
@@ -18,11 +16,12 @@ def main():
             add_task(title, description, due_date)
         elif choice == "2":
             index = int(input("Enter task index to mark complete: "))
-            mark_task_as_complete(index)
+            mark_task_as_complete(index - 1)
         elif choice == "3":
             view_pending_tasks()
         elif choice == "4":
-            calculate_progress()
+            progress = calculate_progress()
+            print(f"Progress: {progress:.1f}%")
         elif choice == "5":
             print("Exiting the program...")
             break

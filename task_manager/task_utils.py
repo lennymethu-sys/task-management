@@ -1,4 +1,3 @@
-from datetime import datetime
 from task_manager.validation import validate_task_title, validate_task_description, validate_due_date
 
 tasks = []
@@ -37,10 +36,8 @@ def view_pending_tasks(tasks=tasks):
 
 def calculate_progress(tasks=tasks):
     if len(tasks) == 0:
-        print("No tasks currently.")
-        progress = 0
+        return 0
     else:
         completed = len([task for task in tasks if task["completed"]])
         progress = (completed / len(tasks)) * 100
-        print(f"Progress: {completed}/{len(tasks)} tasks completed ({progress:.1f}%)")
-    return progress
+        return progress
